@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="icon" href="img/padlock.png">
+    <title>EnryptMe</title>
+</head>
+<body>
+    <canvas id="matrixCanvas"></canvas>
+    <div class="container">
+
+        <h1>🔐 დაშიფრე ტექსტი</h1>
+
+        <textarea 
+            id="textInput" 
+            placeholder="Enter your text... (დაწერეთ დასაშიფრი ტექსტი...)"
+        ></textarea>
+       
+
+
+        <select id="algorithm" onchange="updateInputs()">
+
+    <option value="caesar">
+        Caesar Cipher (კეისრის კოდი)
+    </option>
+
+    <option value="vigenere">
+        Vigenere Cipher (ვიჟენერის შიფრი)
+    </option>
+
+</select>
+
+       <div id="shiftContainer">
+
+    <input 
+        type="number" 
+        id="shiftInput" 
+        placeholder="Enter shift number (შეიყვანეთ ცვლის ნომერი)"
+    >
+
+</div>
+
+<div id="keywordContainer">
+
+    <input 
+        type="text"
+        id="keywordInput"
+        placeholder="Enter keyword (შეიყვანეთ სიტყვა-გასაღები)"
+    >
+
+</div>
+
+        <div class="buttons">
+            <button onclick="encryptText()">
+                დაშიფვრა
+            </button>
+
+            <button onclick="decryptText()">
+                გაშიფვრა
+            </button>
+        </div>
+
+        <h2>შედეგი:</h2>
+
+        <div id="result"></div>
+<button onclick="copyResult()">
+    მოკოპირება
+</button>
+<h2>არქივი:</h2>
+
+<div id="history"></div>
+    </div>
+    <script src="js/scripts.js"></script>
+    <script src="js/animation.js"></script>
+</body>
+</html>
